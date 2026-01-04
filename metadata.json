@@ -1,0 +1,5 @@
+{
+  "name": "炫冉影像報價管理系統",
+  "description": "一套專為影像工作室設計的報價單管理系統，支援自動計算、智慧服務項目填寫，並與 Google 試算表同步實時資料。",
+  "requestFramePermissions": []
+}

@@ -1,5 +1,5 @@
 {
-  "name": "炫冉影像報價管理系統",
+  "name": "tfrye2026中文演講比賽",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "recharts": "2.12.0"
+    "react-dom": "^19.2.3",
+    "react": "^19.2.3",
+    "firebase": "^12.8.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

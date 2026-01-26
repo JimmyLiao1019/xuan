@@ -1,81 +1,49 @@
 
-export interface QuoteItem {
-  id: string;
-  code: string;
-  name: string;
-  spec: string;
-  unitPrice: number;
-  quantity: number;
-  note: string;
-}
-
-export interface InternalCostItem {
-  id: string;
-  name: string;        // 拍攝人員名稱
-  job: string;         // 工作內容
-  amount: number;      // 發案金額
-  paymentMethod: string; // 付款方式
-  isPaid: boolean;     // 是否已付款
-}
-
-export interface Customer {
+export interface Scorer {
   id: string;
   name: string;
-  address: string;
-  taxId: string;
-  phone: string;
-  email: string;
-  contactPerson: string;
+  password?: string; // Password is now optional for backward compatibility, but new scorers should have it.
+  isActive: boolean;
+  order: number;
 }
 
-export interface ServiceProduct {
-  id: string;
-  code: string;
-  name: string;
-  unitPrice: number;
-  note: string;
-}
-
-export interface Staff {
+export interface Subject {
   id: string;
   name: string;
-  phone: string;
-  title: string;
+  isActive: boolean;
+  order: number;
 }
 
-export interface QuoteData {
-  activityName: string;
-  companyName: string;
-  companyAddress: string;
-  taxId: string;
-  phone: string;
-  fax: string;
-  email: string;
-  quoteId: string;
-  quoteDate: string;
-  contactPerson: string;
-  contactPhone: string;
-  expiryDate: string;
-  executionDate: string;
-  executionLocation: string;
-  items: QuoteItem[];
-  taxType: string;
-  taxRate: number;
-  bankName: string;
-  bankAccount: string;
-  accountName: string;
-  serviceDescription: string;
-  notes: string;
-  depositPercent: number;
-  staffName: string;
-  internalCosts: InternalCostItem[]; // 新增：內部成本清單
+export interface Criterion {
+  id: string;
+  name: string;
+  maxScore: number;
+  isActive: boolean;
+  category: string;
+  group?: string;
 }
 
-export interface AppState {
-  currentQuote: QuoteData;
-  gasUrl: string;
-  isSaving: boolean;
-  customers: Customer[];
-  services: ServiceProduct[];
-  staffList: Staff[];
+export interface Score {
+  id?: string; // Firestore document ID
+  scorerId: string;
+  subjectId: string;
+  criterionId: string;
+  score: number;
+}
+
+export interface ScoreHistory {
+    id:string;
+    scorerId: string;
+    subjectName: string;
+    criterionName: string;
+    oldScore: number | null;
+    newScore: number;
+    timestamp: number;
+}
+
+export interface Remark {
+  id?: string; // Firestore document ID
+  scorerId: string;
+  subjectId: string;
+  text: string;
 }
